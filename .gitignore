@@ -7,3 +7,4 @@
 !pets/
 !pets/*.png
 !version.txt
+!pets/*.webp

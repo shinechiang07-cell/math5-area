@@ -308,6 +308,44 @@ table.sum td.c2{background:#e5edfc;color:var(--blue)}
 #live.rv .row.tg{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}#live.rv .tg .tool{min-height:42px;font-size:14px;padding:2px}
 }
 
+/* 結算頁：寵物說評語、勇者幣、每題結果 */
+#live.fin{padding-bottom:16px}#live.fin .work{display:block}#live.fin .panel{display:none}#live.fin .stage{touch-action:auto;padding:0;overflow:hidden;display:block}
+.fin-c{--t:#b4561b;--bg1:#fff3d9;--bg2:#ffe2b5;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px 34px;align-items:center;padding:24px 32px;min-height:min(640px,calc(100dvh - 170px));box-sizing:border-box;background:radial-gradient(circle at 24% 46%,#fff 0,var(--bg1) 34%,var(--bg2) 100%)}
+.fin-c.t2{--t:#0e6f80;--bg1:#e3f6f6;--bg2:#b9e4e8}.fin-c.t3{--t:#a86400;--bg1:#fff6cf;--bg2:#ffd970}
+.fin-pet{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.fin-pet .hpet,.fin-pet .g{width:min(100%,420px);height:auto;max-height:54vh;object-fit:contain;margin:0;filter:drop-shadow(0 12px 8px rgba(19,49,74,.28));transform-origin:50% 100%}
+.fin-pet .hpet.ph,.fin-pet .g{display:block;font-size:150px;line-height:1.2;text-align:center;opacity:1;background:none;border:0;box-shadow:none}
+.fin-rib{max-width:100%;background:var(--navy);color:#ffe39a;border-radius:12px;padding:5px 18px;font-size:22px;font-weight:900;text-align:center}
+.fin-main{min-width:0;display:flex;flex-direction:column;gap:14px}
+.fin-say{position:relative;background:#fff;border:4px solid var(--navy);border-radius:26px;padding:16px 22px;text-align:center}
+.fin-say::before{content:'';position:absolute;left:-17px;top:52%;width:26px;height:26px;background:#fff;border:4px solid var(--navy);border-right:0;border-top:0;transform:rotate(45deg)}
+.fin-word{font-family:var(--serif);font-weight:900;font-size:clamp(40px,6.4vw,84px);line-height:1.15;color:var(--t);white-space:nowrap}
+.t2 .fin-word{font-size:clamp(50px,8.4vw,112px)}.t3 .fin-word{font-size:clamp(56px,9.6vw,128px)}
+.fin-sub{font-size:22px;font-weight:800;line-height:1.5;margin-top:6px}
+.fin-coin{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;background:var(--navy2);color:#fff;border-radius:22px;padding:10px 18px}
+.fin-coin img{width:104px;height:104px;flex:none}.fin-coin .n{font-family:var(--num);font-size:78px;font-weight:800;line-height:1;color:#ffd75e;min-width:2.1ch;text-align:center}
+.fin-coin .u{font-size:23px;font-weight:900;line-height:1.35}.fin-coin .u small{display:block;font-size:16px;font-weight:700;color:#cfe0ec}
+.fin-coin.none{font-size:22px;font-weight:900;padding:18px}
+.fin-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fin-q div{display:flex;align-items:center;gap:6px;min-width:0;border:2.5px solid #3aa864;background:#e6f7e9;border-radius:12px;padding:5px 9px;font-size:16px;font-weight:800;line-height:1.25}
+.fin-q div.no{border-color:#e6a23c;background:#fff4dc}.fin-q div.na{border-color:#b9c6cf;background:#f3f6f8;color:var(--dim)}
+.fin-q span{flex:1;min-width:0}.fin-q b{font-family:var(--num)}
+.fin-note{text-align:center;font-size:16px;font-weight:700;color:var(--dim)}
+.fin-drop{position:absolute;left:42px;top:10px;width:52px!important;height:52px!important;pointer-events:none;opacity:0}
+.tfin{text-align:center;padding:26px 12px}.tfin img{width:120px;height:120px}.tfin .n{font-family:var(--num);font-size:76px;font-weight:800;line-height:1.1;color:var(--or-d)}.tfin b{font-size:28px}.tfin p{font-size:19px;color:var(--dim);font-weight:700}
+.rwhome{border-bottom:2.5px dashed var(--line);margin-bottom:14px;padding-bottom:4px}.rwhome .rwset{margin:10px 0 4px}
+@media (prefers-reduced-motion:no-preference){
+.fin-say{animation:finSay .5s .35s cubic-bezier(.3,1.5,.5,1) both}.fin-pet .hpet,.fin-pet .g{animation:finIn .6s cubic-bezier(.3,1.4,.5,1) both,finSway 2.4s .8s ease-in-out infinite}
+.t2 .fin-pet .hpet,.t2 .fin-pet .g{animation:finIn .6s cubic-bezier(.3,1.4,.5,1) both,finHop 1.5s .8s ease-in-out 3}.t3 .fin-pet .hpet,.t3 .fin-pet .g{animation:finIn .6s cubic-bezier(.3,1.4,.5,1) both,finHop 1s .8s ease-in-out 6}
+.fin-drop{animation:finDrop .75s cubic-bezier(.5,0,.8,.6) both}
+@keyframes finSay{from{transform:scale(.5);opacity:0}}@keyframes finIn{from{transform:translateY(40px) scale(.7);opacity:0}}
+@keyframes finSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}@keyframes finHop{0%,100%{transform:none}12%{transform:scale(1.05,.94)}45%{transform:translateY(-34px) scale(.98,1.03)}80%{transform:scale(1.04,.96)}}
+@keyframes finDrop{0%{transform:translate(var(--x),-46vh) rotate(-160deg);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:none;opacity:0}}
+}
+@media (max-width:899px){.fin-c{grid-template-columns:1fr;padding:18px 20px;gap:22px;align-content:center;min-height:calc(100dvh - 170px)}.fin-pet .hpet,.fin-pet .g{max-height:30vh}.fin-say::before{left:calc(50% - 13px);top:-17px;transform:rotate(135deg)}.fin-word{font-size:clamp(38px,10vw,84px)}.t2 .fin-word,.t3 .fin-word{font-size:clamp(50px,13vw,112px)}}
+@media (min-width:900px) and (max-height:730px){.fin-c{padding:12px 28px}.fin-main{gap:8px}.fin-say{padding:8px 18px}.t2 .fin-word,.t3 .fin-word{font-size:clamp(48px,7vw,84px)}.fin-coin img{width:76px;height:76px}.fin-coin .n{font-size:60px}.fin-coin{padding:6px 16px}}
+@media (max-width:560px){.fin-q{grid-template-columns:1fr 1fr}.fin-coin .n{font-size:52px}.fin-coin img{width:64px;height:64px}.fin-sub{font-size:19px}}
+
 /* ===================== 航海風主題 ===================== */
 :root{
   --kraft:#efe3c6; --kraft2:#e0cfa6; --card:#fffaf0; --ink:#13314a; --dim:#5d6c79; --line:#cdb88c;
@@ -374,7 +412,7 @@ body{background-color:var(--kraft);
 .hcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:#f3f6f8;border:3px solid #b9c6cf;border-radius:16px;padding:8px 6px 6px;font:inherit;color:var(--ink);text-align:center;min-width:0}
 .hcard .hseat{position:absolute;top:4px;left:9px;font-family:var(--num);font-weight:800;font-size:22px;color:var(--navy)}
 .hpet{width:78px;height:78px;object-fit:contain;display:block;margin-top:6px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
-.hpet.big{width:150px;height:150px;margin:8px auto}
+.hpet.big{width:170px;height:170px;min-height:0;margin:8px auto;background:none;border:0;border-radius:0;box-shadow:none}
 .hpet.mini{width:28px;height:28px;margin:0 3px 0 0;display:inline-block;vertical-align:middle;filter:none}
 .hpet.ph{display:flex;align-items:center;justify-content:center;font-size:40px;opacity:.5}
 .hpet.ph.mini{font-size:16px;display:inline-flex}
@@ -1796,8 +1834,15 @@ function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; le
 /* 版本檢查：題目是每台裝置用同一個亂數種子各自產生，所以老師和學生的程式版本一定要相同。
    APP_VER：每次發布都要改，並同步改 version.txt（網頁開啟、開房間、加入房間時會比對，有新版就自動重新載入）。
    QVER：題目內容或順序有改時要改（記在房間的 set_id 後面，例如 8-2@q1201c；版本不同的裝置不能加入）。 */
-const APP_VER = '20261201d', QVER = 'q1201c';
+const APP_VER = '20261201e', QVER = 'q1201c';
 const baseId = id => String(id).split('@')[0], verOf = id => String(id).split('@')[1] || '';
+/* 勇者幣規則：開房間時記在 set_id 最後一段（例如 8-2@q1201c@2-2＝每題 2 枚、全部完成 2 枚），學生的結算畫面和老師發放用同一組數字 */
+const rwSaved = () => { const g = (k, hi) => { const v = localStorage.getItem(k); return v == null || v === '' || isNaN(+v) ? 2 : clamp(Math.round(+v), 0, hi); }; return { per: g('area-rw-per', 10), bonus: g('area-rw-bonus', 20) }; };
+const rwOf = room => { const m = /^(\d{1,2})-(\d{1,2})$/.exec(String(room.set_id).split('@')[2] || ''); return m ? { per: clamp(+m[1], 0, 10), bonus: clamp(+m[2], 0, 20) } : { per: 2, bonus: 2 }; };
+function rwCalc(mine, room, rw = rwOf(room)) {   // mine：同一位學生的所有作答
+  const ok = mine.filter(a => a.correct && (!isSt(room.set_id) || a.graded)).length, all = mine.length >= room.n_q;
+  return { ok, all, coins: Math.min(50, ok * rw.per + (all ? rw.bonus : 0)) };
+}
 async function freshCheck() {   // 有新版就重新載入，回傳 true
   try {
     const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return false;
@@ -2186,7 +2231,7 @@ function renderLiveQ(q, stage, panel, onSubmit0, onDraft0, inkKey) {
 const S = { code: null, seat: null, qs: null, room: null, shownQ: null, shownPhase: null, mine: {} };
 function device() { let d = localStorage.getItem('area-live-dev'); if (!d) { d = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('area-live-dev', d); } return d; }
 function liveShell(title) {
-  show('live'); $('#live').classList.remove('pick'); $('#live').classList.remove('rv'); $('#lstage').classList.remove('hasink'); $('#subTitle').textContent = title;
+  show('live'); $('#live').classList.remove('pick'); $('#live').classList.remove('rv', 'fin'); $('#lstage').classList.remove('hasink'); $('#subTitle').textContent = title;
   return { stage: $('#lstage'), panel: $('#lpanel'), top: $('#ltop'), below: $('#lbelow') };
 }
 function stopLive() { const hb = $('#helpBtn'); if (hb) hb.remove(); if (liveTimer) clearInterval(liveTimer); liveTimer = null; if (liveChan && sb) sb.removeChannel(liveChan); liveChan = null; liveMode = null; }
@@ -2282,6 +2327,7 @@ async function doJoin(code, seat, nick) {
     localStorage.setItem('area-live-student', JSON.stringify({ code, seat, nick }));
     history.replaceState(null, '', '#live=' + code);
     sessionStorage.removeItem('area-live-guest');
+    const pv = (room.titles || {})[seat]; [COIN, pv && pv.p ? 'pets/L_' + encodeURIComponent(pv.p.replace(/\.png$/, '.webp')) : ''].filter(Boolean).forEach(u => { new Image().src = u; });
     Object.assign(S, { guest: false, gAns: {}, mine: {}, code, seat, nick, room, qs: buildSet(room.set_id, room.seed), shown: null });
     studentLoop();
   } catch (e) { studentJoin(code, '連線失敗，請再試一次（' + (e.message || e) + '）'); }
@@ -2289,8 +2335,8 @@ async function doJoin(code, seat, nick) {
 /* 👀 訪客（觀課老師）：只讀取房間和題目，作答留在自己的裝置上；
    不寫入 players／answers，所以不會出現在名單、統計、報告、勇者幣，也不影響「全班都答完」 */
 const sWho = () => S.guest ? '👀 訪客' : `${S.seat} 號${PERSONA[S.seat] ? ' ' + PERSONA[S.seat] : ''}「${esc(S.nick || '')}」`;
-const sPet = v => S.guest ? '<div class="big-ic">👀</div>' : petImg(v, 'big');
-const guestSave = () => { try { sessionStorage.setItem('area-live-guest', JSON.stringify({ code: S.code, seed: S.room.seed, ans: S.gAns })); } catch (e) {} };
+const sPet = v => petImg(S.guest ? S.gGift && S.gGift.pet : v, 'big');
+const guestSave = () => { try { sessionStorage.setItem('area-live-guest', JSON.stringify({ code: S.code, seed: S.room.seed, ans: S.gAns, gift: S.gGift })); } catch (e) {} };
 function guestSaved(code) { try { const g = JSON.parse(sessionStorage.getItem('area-live-guest') || 'null'); return g && g.code === code ? g : null; } catch (e) { return null; } }
 async function guestJoin(code) {
   try {
@@ -2300,12 +2346,18 @@ async function guestJoin(code) {
     if (!(await verGate(room))) return;
     const g = guestSaved(code);
     Object.assign(S, { code, seat: 0, nick: '訪客', guest: true, gAns: g && g.seed === room.seed ? g.ans || {} : {}, mine: {}, room, qs: buildSet(room.set_id, room.seed), shown: null });
+    S.gGift = g && g.seed === room.seed && g.gift ? g.gift : guestGift(room);
+    [COIN, S.gGift.pet ? 'pets/L_' + encodeURIComponent(S.gGift.pet.p.replace(/\.png$/, '.webp')) : ''].filter(Boolean).forEach(u => { new Image().src = u; });
     guestSave();
     history.replaceState(null, '', '#live=' + code);
     studentLoop();
   } catch (e) { studentJoin(code, '連線失敗，請再試一次'); }
 }
-function guestAsk(code) { if (confirm('用訪客身分進入？\n\n訪客可以看題目和作答，但不會留下紀錄，也不會拿到勇者幣。\n（學生請按「取消」，點自己的勇者卡）')) guestJoin(code); }
+function guestGift(room) {   // 訪客隨機得到一隻寵物和 10～20 枚勇者幣：只在自己的畫面，不寫入資料庫
+  const pets = [...new Set([...Object.values(room.titles || {}), ...Object.values(DEFAULT_TITLES)].map(v => v && v.p).filter(Boolean))];
+  return { pet: pets.length ? { p: pick(pets) } : null, coins: R(10, 20) };
+}
+function guestAsk(code) { if (confirm('用訪客身分進入？\n\n訪客可以看題目和作答，還會隨機得到一隻寵物和勇者幣，但都不列入紀錄。\n（學生請按「取消」，點自己的勇者卡）')) guestJoin(code); }
 function guestAnswer(cur, answer, correct, graded) { S.gAns[cur] = { seat: 0, q_index: cur, answer, correct, graded }; guestSave(); sSnap(); S.shown = null; studentRefresh(); }
 
 let sTick = null;
@@ -2352,9 +2404,10 @@ async function studentRefresh() {
         return `<div class="hcard ${ok ? 'done' : 'wait'} ${me2 ? 'me' : ''}"><span class="hseat">${p.seat}</span>${petImg(roster[p.seat])}${pName(p.seat)}<div class="hrib">${esc(p.nick || rT(roster[p.seat]))}</div><div class="hst">${room.phase === 'lobby' ? '🙋 已加入' : ok ? '✅ 完成' : '⏳ 作答中'}</div></div>`; }).join('') + '</div>';
   }
   if (key === S.shown) return;
-  S.shown = key; L.stage.classList.remove('hasink'); if (!waiting) L.below.innerHTML = ''; L.stage.onpointerup = null; L.panel.onclick = null;
+  if (room.phase === 'end' && !S.guest && !ans) return;   // 作答紀錄還沒讀到就先不結算，避免顯示成 0 題
+  S.shown = key; $('#live').classList.remove('fin'); L.stage.classList.remove('hasink'); if (!waiting) L.below.innerHTML = ''; L.stage.onpointerup = null; L.panel.onclick = null;
   if (room.phase === 'lobby') {
-    L.stage.innerHTML = `<div class="waitbox">${sPet(roster[S.seat])}<b>${sWho()}${S.guest ? '，歡迎來觀課！' : '報到成功！'}</b><p>${S.guest ? '可以一起看題目、作答，不會留下紀錄。<br>' : ''}等老師開始……</p></div>`;
+    L.stage.innerHTML = `<div class="waitbox">${sPet(roster[S.seat])}<b>${sWho()}${S.guest ? '，歡迎來觀課！' : '報到成功！'}</b><p>${S.guest ? '這是隨機陪你作答的寵物！<br>可以一起看題目、作答，不會留下紀錄。<br>' : ''}等老師開始……</p></div>`;
     L.panel.innerHTML = `<span class="qtag">${esc(setName(room.set_id))}</span><p class="note">老師按下「開始」後，題目會自動出現。<br>同一題要等<b>全班都答完</b>才會換下一題喔！</p>`;
   } else if (room.phase === 'question' && !my && q.type === 'step') {
     renderStepLive(q, cur, L);
@@ -2379,18 +2432,48 @@ async function studentRefresh() {
     if (inkOK(myPay && myPay.ink)) { L.stage.classList.add('hasink'); L.stage.insertAdjacentHTML('beforeend', `<div style="width:100%"><b>✍️ 我的手寫計算</b>${inkSVG(myPay.ink)}</div>`); }
     L.panel.innerHTML = `<span class="qtag">公布答案</span><div class="fb ${my ? (ok ? 'good' : 'bad') : 'info'} show" style="font-size:22px">${my ? (ok ? '✅ 答對了！' : '❌ 這題沒答對') : '這題你沒有作答'}</div>` +
       (q.type === 'num' || q.type === 'choice' ? `<p class="prompt">正確答案：<b>${esc(q.a)}</b> ${q.unit || ''}</p>` : '') + conceptCard(conceptOf(q, room.set_id), q.exp || '');
-  } else if (room.phase === 'end' && isSt(room.set_id)) {
-    const g = mineAll.filter(a => a.graded), n = g.filter(a => a.correct).length;
-    L.stage.innerHTML = `<div class="waitbox"><div class="big-ic">🏁</div><b>工作台完成！</b></div>`;
-    L.panel.innerHTML = `<div class="result"><div class="bigstar">${'⭐'.repeat(!g.length || n >= g.length * .9 ? 3 : n >= g.length * .6 ? 2 : 1)}</div><h2>${S.guest ? '👀 訪客（不列入紀錄）' : `${S.seat} 號 ${esc(S.nick || '')}`}</h2><p>完成 <b>${mineAll.length}</b> / ${room.n_q} 步${g.length ? `，第一次就答對 <b>${n}</b> / ${g.length} 題` : ''}</p></div>`;
+  } else if (room.phase === 'end' && cur < 0) {   // 還沒開始作答，老師就關閉房間
+    L.stage.innerHTML = `<div class="waitbox"><div class="big-ic">⚓</div><b>老師關閉了這個房間</b></div>`;
+    L.panel.innerHTML = '<p class="note">請等老師開新的房間，再重新加入。</p>';
     if (S.guest) sessionStorage.removeItem('area-live-guest'); else localStorage.removeItem('area-live-student');
   } else if (room.phase === 'end') {
-    const n = mineAll.filter(a => a.correct).length;
-    L.stage.innerHTML = `<div class="waitbox"><div class="big-ic">🏁</div><b>作答結束！</b></div>`;
-    L.panel.innerHTML = `<div class="result"><div class="bigstar">${'⭐'.repeat(n >= room.n_q * .9 ? 3 : n >= room.n_q * .6 ? 2 : 1)}</div><h2>${S.guest ? '👀 訪客（不列入紀錄）' : `${S.seat} 號 ${esc(S.nick || '')}`}</h2><p>答對 <b>${n}</b> / ${room.n_q} 題</p></div>`;
+    const r = finishHTML(mineAll, room, S.qs, S.guest ? { guest: true, pet: S.gGift && S.gGift.pet, gift: S.gGift && S.gGift.coins } : { seat: S.seat, nick: S.nick, pet: roster[S.seat] });
+    $('#live').classList.add('fin'); L.panel.innerHTML = ''; L.stage.innerHTML = r.html; window.scrollTo(0, 0); finishPlay(L.stage, r);
     if (S.guest) sessionStorage.removeItem('area-live-guest'); else localStorage.removeItem('area-live-student');
   }
   if (room.phase !== 'question' || my) { /* 草稿不用了 */ }
+}
+
+/* 結算頁：讓學生自己的寵物說評語，只顯示在學生自己的平板。
+   6 題：全對＝很優秀、4～5 題＝不錯不錯、0～3 題＝繼續加油努力；其他題數依同樣比例 */
+const COIN = 'pets/rpg_coin.png';
+const petBig = v => v && v.p ? `<img class="hpet" alt="" src="pets/L_${encodeURIComponent(v.p.replace(/\.png$/, '.webp'))}" data-s="pets/${encodeURIComponent(v.p)}" onerror="if(this.dataset.s){this.src=this.dataset.s;this.dataset.s=''}else this.outerHTML='<div class=&quot;g&quot;>⚓</div>'">` : '<div class="g">⚓</div>';
+const finTier = (ok, n) => ok >= n ? 3 : ok * 3 >= n * 2 ? 2 : 1;
+function finishHTML(mine, room, qs, who) {   // who：{ guest, seat, nick, pet, gift }；gift 是訪客的隨機枚數（只顯示，不列入）
+  const step = isSt(room.set_id), rw = rwOf(room), { ok, all, coins: earned } = rwCalc(mine, room, rw), coins = who.guest ? who.gift || 0 : earned;
+  const total = step ? mine.filter(a => a.graded).length : room.n_q, done = mine.length;
+  const tier = total ? finTier(ok, total) : all ? 3 : 1;
+  const word = ['', '繼續加油努力！', '不錯不錯！', '很優秀！'][tier];
+  const sub = !total ? `完成 ${done} / ${room.n_q} 步，動手操作很認真！` : tier === 3 ? `${total} 題全部答對，太厲害了！` : tier === 2 ? `答對 ${ok} 題。再加把勁，就能全部答對！` : ok ? `答對 ${ok} 題。每練習一次，就會更進步！` : '再看一次解法，下次一定會更進步！';
+  const on = who.guest || rw.per || rw.bonus, how = who.guest ? '訪客驚喜獎勵' : [ok && rw.per ? `答對 ${ok} 題 × ${rw.per} 枚` : '', all && rw.bonus ? `全部完成 ${rw.bonus} 枚` : ''].filter(Boolean).join(' ＋ ') + (ok * rw.per + (all ? rw.bonus : 0) > 50 ? '（最多 50 枚）' : '');
+  const coin = !on ? '' : !coins ? '<div class="fin-coin none">下次答對題目，就能拿到勇者幣！</div>'
+    : `<div class="fin-coin"><img src="${COIN}" alt="勇者幣"><div class="n" data-n="${coins}">+${coins}</div><div class="u">枚勇者幣<small>${how}</small></div></div>`;
+  const chips = step ? '' : `<div class="fin-q">${qs.map((q, i) => { const a = mine.find(x => x.q_index === i); return `<div class="${a ? (a.correct ? '' : 'no') : 'na'}"><b>${i + 1}</b><span>${esc(q.tag || '')}</span>${a ? (a.correct ? '✅' : '再想想') : '沒作答'}</div>`; }).join('')}</div>`;
+  const note = who.guest ? '<div class="fin-note">訪客獎勵只在這裡顯示，不列入紀錄，也不會存進勇者RPG。</div>' : !on || !coins ? '' : '<div class="fin-note">老師確認發放後，就會存進你的勇者RPG。</div>';
+  return { tier, coins, html: `<div class="fin-c t${tier}"><div class="fin-pet">${petBig(who.pet)}<div class="fin-rib">${who.guest ? '觀課老師' : `${who.seat} 號 ${esc(PERSONA[who.seat] || who.nick || '')}`}</div></div>
+    <div class="fin-main"><div class="fin-say"><div class="fin-word">${word}</div><div class="fin-sub">${sub}</div></div>${coin}${chips}${note}</div></div>` };
+}
+function finishPlay(stage, r) {   // 金幣掉下來、數字往上跳（裝置設定「減少動態」時直接顯示結果）
+  sGood();
+  const el = stage.querySelector('.fin-coin .n'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (r.tier === 3) setTimeout(() => confetti(90), 500);
+  if (!el) return;
+  const box = el.parentNode, k = Math.min(10, r.coins), t0 = performance.now() + 900, T1 = 600 + k * 110;
+  for (let i = 0; i < k; i++) { const c = mk('img', 'fin-drop'); c.src = COIN; c.alt = ''; c.style.setProperty('--x', (Math.random() * 220 - 60) + 'px'); c.style.animationDelay = (.7 + i * .11) + 's'; box.appendChild(c); setTimeout(() => { c.remove(); if (el.isConnected) beep([990 + i * 40], .04); }, 1450 + i * 110); }
+  el.textContent = '+0';
+  const tick = now => { if (!el.isConnected) return; const p = clamp((now - t0) / T1, 0, 1); el.textContent = '+' + Math.round(r.coins * p); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  setTimeout(() => { if (el.isConnected) el.textContent = '+' + r.coins; }, 900 + T1 + 500);   // 分頁在背景時動畫會停，最後一定補上正確的數字
 }
 
 /* 🙋 我需要幫忙：學生按一下，老師畫面上他的卡片會閃黃燈；換題時自動取消 */
@@ -2429,8 +2512,8 @@ function renderStepLive(q, cur, L) {
 /* ---------- 老師端 ---------- */
 const T = { code: null, key: null, room: null, qs: null, players: [], answers: [], showAns: false, showOk: false, showInk: false, pay: new Map(), names: {} };
 /* 勇者 RPG 的稱號（座號 → 稱號，不含姓名）；老師可以匯入最新的 RPG 備份檔更新 */
-const DEFAULT_TITLES_DATE = '20261125';   // 由「同步勇者RPG到面積工坊.bat」自動更新
-const DEFAULT_TITLES = {"1": {"t": "熱血號手", "p": "pet_stormorca_3.png", "r": "UR"}, "2": {"t": "柯瑞接班人", "p": "pet_leopard_4.png", "r": "UR"}, "3": {"t": "不沉之錨", "p": "pet_jacklantern_3.png", "r": "UR"}, "4": {"t": "正義領航員", "p": "pet_lavarhino_4.png", "r": "UR"}, "5": {"t": "和風水手", "p": "pet_inkaxolotl_2.png", "r": "UR"}, "6": {"t": "無爭前鋒", "p": "pet_jadebeast_3.png", "r": "UR"}, "7": {"t": "向學先鋒", "p": "pet_stormorca_4.png", "r": "UR"}, "8": {"t": "慢工巧匠", "p": "pet_salamander_1.png", "r": "SR"}, "9": {"t": "戰鼓健將", "p": "pet_boltmeerkat_2.png", "r": "UR"}, "10": {"t": "慷慨副官", "p": "pet_jacklantern_2.png", "r": "UR"}, "11": {"t": "新到領航士", "p": "pet_leopard_4.png", "r": "UR"}, "12": {"t": "萬象探險家", "p": "pet_anchor_4.png", "r": "UR"}, "13": {"t": "馬鈴薯貓", "p": "pet_stormorca_2.png", "r": "UR"}, "15": {"t": "Peace Harbor船長", "p": "pet_bear_4.png", "r": "UR"}, "16": {"t": "萬能喵星人", "p": "pet_leopard_4.png", "r": "UR"}, "21": {"t": "海圖繪師", "p": "pet_catcaptain_3.png", "r": "UR"}, "22": {"t": "多藝少女", "p": "pet_pagechameleon_4.png", "r": "UR"}, "23": {"t": "躍動舞星", "p": "pet_thunderlynx_3.png", "r": "SSR"}, "24": {"t": "靜水舵手", "p": "pet_obsidiangolem_2.png", "r": "UR"}, "25": {"t": "舞踏隊長", "p": "pet_leopard_3.png", "r": "UR"}, "26": {"t": "破浪隊長", "p": "pet_qilin_4.png", "r": "UR"}, "27": {"t": "磐石雙星-姊", "p": "pet_bear_4.png", "r": "UR"}, "28": {"t": "磐石雙星-妹", "p": "pet_qilin_4.png", "r": "UR"}, "29": {"t": "笑顏笛手", "p": "pet_galalion_3.png", "r": "UR"}, "30": {"t": "自律運動員", "p": "pet_tidedragon_4.png", "r": "UR"}, "31": {"t": "巧手工匠", "p": "pet_whaleshark_4.png", "r": "UR"}, "32": {"t": "觀察先鋒", "p": "pet_anchor_4.png", "r": "UR"}, "33": {"t": "律動新星", "p": "pet_penciltops_4.png", "r": "UR"}};
+const DEFAULT_TITLES_DATE = '20261201';   // 由「同步勇者RPG到面積工坊.bat」自動更新
+const DEFAULT_TITLES = {"1": {"t": "熱血號手", "p": "pet_stormorca_3.png", "r": "UR"}, "2": {"t": "柯瑞接班人", "p": "pet_leopard_4.png", "r": "UR"}, "3": {"t": "不沉之錨", "p": "pet_jacklantern_3.png", "r": "UR"}, "4": {"t": "正義領航員", "p": "pet_turtle_3.png", "r": "SR"}, "5": {"t": "和風水手", "p": "pet_inkaxolotl_2.png", "r": "UR"}, "6": {"t": "無爭前鋒", "p": "pet_jadebeast_4.png", "r": "UR"}, "7": {"t": "向學先鋒", "p": "pet_stormorca_4.png", "r": "UR"}, "8": {"t": "慢工巧匠", "p": "pet_salamander_1.png", "r": "SR"}, "9": {"t": "戰鼓健將", "p": "pet_boltmeerkat_2.png", "r": "UR"}, "10": {"t": "慷慨副官", "p": "pet_jacklantern_2.png", "r": "UR"}, "11": {"t": "新到領航士", "p": "pet_frostnarwhal_2.png", "r": "UR"}, "12": {"t": "萬象探險家", "p": "pet_anchor_4.png", "r": "UR"}, "13": {"t": "馬鈴薯貓", "p": "pet_stormorca_2.png", "r": "UR"}, "15": {"t": "Peace Harbor船長", "p": "pet_bear_4.png", "r": "UR"}, "16": {"t": "萬能喵星人", "p": "pet_leopard_4.png", "r": "UR"}, "21": {"t": "海圖繪師", "p": "pet_catcaptain_4.png", "r": "UR"}, "22": {"t": "多藝少女", "p": "pet_whitedolphin_4.png", "r": "SSR"}, "23": {"t": "躍動舞星", "p": "pet_thunderlynx_3.png", "r": "SSR"}, "24": {"t": "靜水舵手", "p": "pet_obsidiangolem_2.png", "r": "UR"}, "25": {"t": "舞踏隊長", "p": "pet_leopard_4.png", "r": "UR"}, "26": {"t": "破浪隊長", "p": "pet_qilin_4.png", "r": "UR"}, "27": {"t": "磐石雙星-姊", "p": "pet_bear_4.png", "r": "UR"}, "28": {"t": "磐石雙星-妹", "p": "pet_qilin_4.png", "r": "UR"}, "29": {"t": "笑顏笛手", "p": "pet_galalion_3.png", "r": "UR"}, "30": {"t": "自律運動員", "p": "pet_tidedragon_4.png", "r": "UR"}, "31": {"t": "巧手工匠", "p": "pet_bear_4.png", "r": "UR"}, "32": {"t": "觀察先鋒", "p": "pet_anchor_4.png", "r": "UR"}, "33": {"t": "律動新星", "p": "pet_jacklantern_4.png", "r": "UR"}};
 function loadNames() {
   try { T.names = JSON.parse(localStorage.getItem('area-live-names') || '{}'); } catch (e) { T.names = {}; }
   try {
@@ -2454,7 +2537,7 @@ function teacherHome() {
       try {
         if (await freshCheck()) return;
         const c = await getSB();
-        const { data, error } = await c.rpc('create_room', { p_set: id + '@' + QVER, p_n: n, p_titles: T.titles });
+        const { data, error } = await c.rpc('create_room', { p_set: [id, QVER, rwSaved().per + '-' + rwSaved().bonus].join('@'), p_n: n, p_titles: T.titles });
         if (error) throw error;
         localStorage.setItem('area-live-teacher', JSON.stringify({ code: data.code, key: data.key }));
         teacherOpen(data.code, data.key);
@@ -2472,7 +2555,7 @@ function teacherHome() {
       try {
         if (await freshCheck()) return;
         const c = await getSB();
-        const { data, error } = await c.rpc('create_room', { p_set: id + '@' + QVER, p_n: n, p_titles: T.titles });
+        const { data, error } = await c.rpc('create_room', { p_set: [id, QVER, rwSaved().per + '-' + rwSaved().bonus].join('@'), p_n: n, p_titles: T.titles });
         if (error) throw error;
         localStorage.setItem('area-live-teacher', JSON.stringify({ code: data.code, key: data.key }));
         teacherOpen(data.code, data.key);
@@ -2481,6 +2564,9 @@ function teacherHome() {
     sg.appendChild(b);
   });
   L.panel.innerHTML = `<span class="qtag">勇者稱號</span><p class="note">學生輸入座號後，會自動顯示他在<b>勇者 RPG</b> 的稱號。目前有 <b id="ntitles">${Object.keys(T.titles).length}</b> 位的稱號${T.titles !== DEFAULT_TITLES && localStorage.getItem('area-live-titles-src') ? '（' + esc(localStorage.getItem('area-live-titles-src')) + '）' : `（網站內建，${DEFAULT_TITLES_DATE.slice(4, 6)}/${DEFAULT_TITLES_DATE.slice(6)} 備份）`}。</p>`;
+  const rw0 = rwSaved();
+  L.panel.insertAdjacentHTML('afterbegin', `<div class="rwhome"><span class="qtag">勇者幣</span><div class="rwset">答對 1 題 ＋<input type="number" id="rw0Per" min="0" max="10" value="${rw0.per}"> 枚　全部完成再 ＋<input type="number" id="rw0Bonus" min="0" max="20" value="${rw0.bonus}"> 枚</div><p class="note">請在開房間前設定，學生的結算畫面會顯示一樣的枚數。</p></div>`);
+  [['#rw0Per', 'area-rw-per', 10], ['#rw0Bonus', 'area-rw-bonus', 20]].forEach(([k, key, hi]) => { $(k).onchange = e => { e.target.value = clamp(Math.round(+e.target.value) || 0, 0, hi); localStorage.setItem(key, e.target.value); }; });
   const imp = mk('button', 'big alt', '⬆️ 匯入最新的 RPG 備份檔'); const fi = mk('input'); fi.type = 'file'; fi.accept = '.json'; fi.style.display = 'none';
   imp.onclick = () => fi.click();
   fi.onchange = async () => {
@@ -2512,7 +2598,7 @@ function teacherHome() {
 let tTick = null;
 async function teacherOpen(code, key) {
   stopLive(); liveMode = 'teacher'; loadNames();
-  if (T.code !== code) { T.pay.clear(); T.players = []; T.answers = []; }
+  if (T.code !== code) { T.pay.clear(); T.players = []; T.answers = []; T.showSum = false; }
   T.code = code; T.key = key; T.room = null;
   history.replaceState(null, '', '#teacher');
   liveShell(`老師控制台・房間 ${code}`);
@@ -2646,13 +2732,15 @@ function teacherRender() {
     if (rv) { L.below.innerHTML = T.players.length ? revealTiles(q, cur) : tilesHTML(q, cur); fitReveal(q); } else L.below.innerHTML = tilesHTML(q, cur);
   } else if (room.phase === 'end') {
     if (T.shown !== viewKey) { T.shown = viewKey; }
-    L.stage.innerHTML = `<div class="waitbox"><div class="big-ic">🏁</div><b>作答結束</b><p>${esc(setName(room.set_id))}</p></div>`;
-    L.panel.innerHTML = `<span class="qtag">全班成績</span><p class="note">下表 ✓ 是答對、✗ 是答錯、空白是沒作答。</p>`;
+    const sum = T.players.reduce((a, p) => a + rwCalc(T.answers.filter(x => x.seat === p.seat), room).coins, 0);
+    L.stage.innerHTML = sum && cur >= 0 ? `<div class="tfin"><img src="${COIN}" alt="勇者幣"><div class="n">${sum}</div><b>全班一共得到 ${sum} 枚勇者幣！</b><p>${esc(setName(room.set_id))}　每個人的評語和勇者幣，會顯示在自己的平板上。</p></div>` : `<div class="waitbox"><div class="big-ic">🏁</div><b>作答結束</b><p>${esc(setName(room.set_id))}</p></div>`;
+    L.panel.innerHTML = `<span class="qtag">全班成績</span><p class="note">${T.showSum ? "下表 ✓ 是答對、✗ 是答錯、空白是沒作答。" : "每人成績先收起來，避免投影時被大家看到。"}</p>`;
     const rp = mk('button', 'big', '📊 學習報告'); rp.onclick = openReport; L.panel.appendChild(rp);
     const rw = mk('button', 'big', '🪙 發放勇者RPG獎勵'); rw.onclick = openReward; L.panel.appendChild(rw);
     const dl = mk('button', 'big alt', '⬇️ 下載成績（CSV）'); dl.onclick = downloadCSV; L.panel.appendChild(dl);
     const nb = mk('button', 'big', '開新房間'); nb.onclick = () => { localStorage.removeItem('area-live-teacher'); teacherHome(); }; L.panel.appendChild(nb);
-    L.below.innerHTML = summaryHTML();
+    const sb0 = mk('button', 'big alt', T.showSum ? '🙈 收起每人成績' : '📋 顯示每人成績'); sb0.onclick = () => { T.showSum = !T.showSum; teacherRender(); }; L.panel.insertBefore(sb0, nb);
+    L.below.innerHTML = T.showSum ? summaryHTML() : '';
   }
   L.below.querySelectorAll('[data-lb]').forEach(el => el.onclick = () => openLB(+el.dataset.lb));
   L.below.querySelectorAll('[data-ink]').forEach(el => el.onclick = () => openInk(+el.dataset.ink));
@@ -2730,27 +2818,26 @@ rpgSend({ type: 'area-lab-hello' });
 
 /* 匯出勇者 RPG 獎勵：每答對一題 +N、全部完成 +M → 下載 .json，到 RPG 代幣記分板「📥 匯入面積工坊獎勵」 */
 function openReward() {
-  const room = T.room, step = isSt(room.set_id);
-  let per = +(localStorage.getItem('area-rw-per') || 2), bonus = +(localStorage.getItem('area-rw-bonus') || 2);
+  const room = T.room, shown = rwOf(room);
+  let { per, bonus } = shown;
   let box = $('#lightbox'); if (!box) { box = mk('div', 'lightbox'); box.id = 'lightbox'; document.body.appendChild(box); }
   const calc = () => T.players.map(p => {
-    const mine = T.answers.filter(a => a.seat === p.seat), ok = mine.filter(a => a.correct && (!step || a.graded)).length, all = mine.length >= room.n_q;
-    const coins = Math.min(50, ok * per + (all ? bonus : 0));
+    const { ok, all, coins } = rwCalc(T.answers.filter(a => a.seat === p.seat), room, { per, bonus });
     return { seat: p.seat, nick: p.nick || rT((room.titles || {})[p.seat]), coins, reason: `${setName(room.set_id)}：答對 ${ok} 題${all && bonus ? '＋全部完成' : ''}` };
   });
   const pack = () => ({ type: 'area-lab-reward', id: `area-lab-${room.code}-${room.seed}`, room: room.code, date: new Date().toLocaleDateString('zh-TW'), title: `面積工坊・${setName(room.set_id)}`, items: calc().filter(x => x.coins > 0).map(({ seat, coins, reason }) => ({ seat, coins, reason })) });
   const draw = () => {
     const items = calc(), total = items.reduce((a, b) => a + b.coins, 0);
     box.innerHTML = `<div class="lbin rpin"><div class="lbhead"><b>🪙 發放勇者RPG獎勵</b><span>共 ${total} 枚勇者幣</span><button class="tool" id="lbX">✕ 關閉</button></div>
-      <div class="rpbody"><div class="rwset">每答對 1 題 ＋<input type="number" id="rwPer" min="0" max="10" value="${per}"> 枚　全部完成再 ＋<input type="number" id="rwBonus" min="0" max="20" value="${bonus}"> 枚<small>（每人最多 50 枚）</small></div>
+      <div class="rpbody"><div class="rwset">每答對 1 題 ＋<input type="number" id="rwPer" min="0" max="10" value="${per}"> 枚　全部完成再 ＋<input type="number" id="rwBonus" min="0" max="20" value="${bonus}"> 枚<small>（每人最多 50 枚）</small></div>${per !== shown.per || bonus !== shown.bonus ? `<div class="fb bad show" style="margin:8px 0">學生平板顯示的是「每題 ${shown.per} 枚、全部完成 ${shown.bonus} 枚」，和現在要發的不一樣。</div>` : ''}
       <div class="hgrid">${items.map(it => `<div class="hcard ${it.coins ? 'done' : 'wait'}"><span class="hseat">${it.seat}</span>${petImg((room.titles || {})[it.seat])}<div class="hrib">${esc(it.nick)}</div><div class="hst">🪙 +${it.coins}</div></div>`).join('')}</div>
       ${RPG.on ? `<button class="big" id="rwRpg" style="margin-top:14px" ${total ? '' : 'disabled'}>🪙 一鍵加入勇者RPG（共 ${total} 枚）</button>${RPG_MSG[RPG.state] ? `<div class="fb ${RPG_MSG[RPG.state][0]} show" style="margin-top:10px">${RPG_MSG[RPG.state][1]}</div>` : ''}`
         : `<div class="fb info show" style="margin-top:14px">想要一鍵加入，請從勇者 RPG 大廳的「面積工坊」按鈕開啟這個網站（勇者 RPG 不要關掉）。現在可以先下載獎勵檔。</div>`}
       <button class="big ${RPG.on ? 'alt' : ''}" id="rwGo" style="margin-top:14px">⬇️ 下載獎勵檔（備用）</button>
       <p class="note">備用方式：下載後打開勇者 RPG →「代幣記分板」→ 左邊「📥 匯入面積工坊獎勵」→ 選這個檔案。同一個檔案只能匯入一次，不會重複發。</p></div></div>`;
     $('#lbX').onclick = () => box.remove();
-    $('#rwPer').onchange = e => { per = Math.max(0, Math.min(10, +e.target.value || 0)); localStorage.setItem('area-rw-per', per); draw(); };
-    $('#rwBonus').onchange = e => { bonus = Math.max(0, Math.min(20, +e.target.value || 0)); localStorage.setItem('area-rw-bonus', bonus); draw(); };
+    $('#rwPer').onchange = e => { per = Math.max(0, Math.min(10, Math.round(+e.target.value) || 0)); draw(); };
+    $('#rwBonus').onchange = e => { bonus = Math.max(0, Math.min(20, Math.round(+e.target.value) || 0)); draw(); };
     if ($('#rwRpg')) $('#rwRpg').onclick = () => {
       RPG.state = '';
       if (!rpgSend(pack())) { RPG.on = false; toast('連不到勇者 RPG，請改用下載獎勵檔'); return draw(); }
