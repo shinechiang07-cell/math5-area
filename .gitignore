@@ -6,3 +6,4 @@
 !.nojekyll
 !pets/
 !pets/*.png
+!version.txt
