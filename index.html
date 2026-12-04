@@ -1906,14 +1906,14 @@ function loadScript(src) { return new Promise((ok, no) => { const s = document.c
 async function getSB() {
   if (sb) return sb;
   if (!window.supabase) await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
-  sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false } });
+  sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false }, global: { fetch: (u, o = {}) => fetch(u, { ...o, signal: o.signal || (AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined) }) } });
   return sb;
 }
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 /* 版本檢查：題目是每台裝置用同一個亂數種子各自產生，所以老師和學生的程式版本一定要相同。
    APP_VER：每次發布都要改，並同步改 version.txt（網頁開啟、開房間、加入房間時會比對，有新版就自動重新載入）。
    QVER：題目內容或順序有改時要改（記在房間的 set_id 後面，例如 8-2@q1201c；版本不同的裝置不能加入）。 */
-const APP_VER = '20261204a', QVER = 'q1204a';
+const APP_VER = '20261204b', QVER = 'q1204a';
 const baseId = id => String(id).split('@')[0], verOf = id => String(id).split('@')[1] || '';
 /* 勇者幣規則：開房間時記在 set_id 最後一段（例如 8-2@q1201c@2-2＝每題 2 枚、全部完成 2 枚），學生的結算畫面和老師發放用同一組數字 */
 const rwSaved = () => { const g = (k, hi) => { const v = localStorage.getItem(k); return v == null || v === '' || isNaN(+v) ? 2 : clamp(Math.round(+v), 0, hi); }; return { per: g('area-rw-per', 10), bonus: g('area-rw-bonus', 20) }; };
@@ -2446,23 +2446,27 @@ let sTick = null;
 function studentLoop() {
   stopLive(); liveMode = 'student';
   liveShell(S.guest ? `房間 ${S.code}・訪客` : `房間 ${S.code}・${S.seat} 號 ${S.nick || ''}`);
-  const refresh = () => { clearTimeout(sTick); sTick = setTimeout(studentRefresh, 250); };
+  const refresh = () => { clearTimeout(sTick); sTick = setTimeout(studentRefresh, 250 + Math.random() * 1500); };   // 老師換題時，全班錯開 0～1.5 秒再抓
   liveChan = sb.channel('s-' + S.code + '-' + S.seat)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'rooms', filter: `code=eq.${S.code}` }, refresh)
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'answers', filter: `room_code=eq.${S.code}` }, refresh)
-    .subscribe(st => { if (/ERROR|TIMED_OUT/.test(st)) setTimeout(() => liveMode === 'student' && studentLoop(), 2000); });
-  liveTimer = setInterval(studentRefresh, 3000);
+    .subscribe(st => { if (/ERROR|TIMED_OUT/.test(st)) setTimeout(() => liveMode === 'student' && studentLoop(), 5000 + Math.random() * 5000); });
+  liveTimer = setInterval(() => setTimeout(studentRefresh, Math.random() * 3000), 8000);   // 8 秒＋隨機錯開，避免全班同時送出
   studentRefresh();
 }
 async function studentRefresh() {
   if (liveMode !== 'student') return;
   const c = sb;
-  const [{ data: room }, { data: me }, { data: ans }, { data: plAll }] = await Promise.all([
-    c.from('rooms').select('*').eq('code', S.code).maybeSingle(),
-    S.guest ? { data: null } : c.from('players').select('seat,help').eq('room_code', S.code).eq('seat', S.seat).maybeSingle(),
-    c.from('answers').select('seat,q_index,answer,correct,graded:payload->graded').eq('room_code', S.code),
-    c.from('players').select('seat,nick').eq('room_code', S.code).order('seat'),
-  ]);
+  let R;
+  try {
+    R = await Promise.all([
+      c.from('rooms').select('*').eq('code', S.code).maybeSingle(),
+      S.guest ? { data: null } : c.from('players').select('seat,help').eq('room_code', S.code).eq('seat', S.seat).maybeSingle(),
+      c.from('answers').select('seat,q_index,answer,correct,graded:payload->graded').eq('room_code', S.code),
+      c.from('players').select('seat,nick').eq('room_code', S.code).order('seat'),
+    ]);
+  } catch (e) { return; }
+  if (R.some(x => x && x.error)) return;   // 連線失敗或逾時：不要當成「房間不見了」
+  const [{ data: room }, { data: me }, { data: ans }, { data: plAll }] = R;
   const nPlayers = (plAll || []).length;
   if (liveMode !== 'student') return;
   if (!room) return studentJoin('', '房間不見了');
@@ -2702,7 +2706,7 @@ async function teacherOpen(code, key) {
       rerender();
     })
     .subscribe(st => { if (/ERROR|TIMED_OUT/.test(st)) setTimeout(() => liveMode === 'teacher' && T.code === code && teacherOpen(code, key), 2000); });
-  liveTimer = setInterval(teacherRefresh, 3000);
+  liveTimer = setInterval(teacherRefresh, 6000);
   T.shown = null; teacherRefresh();
 }
 async function setRoom(q, phase) {
@@ -2712,12 +2716,18 @@ async function setRoom(q, phase) {
 async function teacherRefresh() {
   if (liveMode !== 'teacher') return;
   const c = sb;
-  const [{ data: room }, { data: players }, { data: answers }] = await Promise.all([
-    c.from('rooms').select('*').eq('code', T.code).maybeSingle(),
-    c.from('players').select('seat,nick,help,draft_q,updated_at').eq('room_code', T.code).order('seat'),
-    c.from('answers').select('seat,q_index,answer,correct,created_at,graded:payload->graded,why:payload->>why').eq('room_code', T.code),
-  ]);
+  let R;
+  try {
+    R = await Promise.all([
+      c.from('rooms').select('*').eq('code', T.code).maybeSingle(),
+      c.from('players').select('seat,nick,help,draft_q,updated_at').eq('room_code', T.code).order('seat'),
+      c.from('answers').select('seat,q_index,answer,correct,created_at,graded:payload->graded,why:payload->>why').eq('room_code', T.code),
+    ]);
+  } catch (e) { return; }
   if (liveMode !== 'teacher') return;
+  if (R.some(x => x && x.error)) { const n = $('#netwarn'); if (!n) document.body.insertAdjacentHTML('beforeend', '<div id="netwarn" class="toast">網路忙碌中，自動重試……</div>'); return; }
+  { const n = $('#netwarn'); if (n) n.remove(); }
+  const [{ data: room }, { data: players }, { data: answers }] = R;
   if (!room) { localStorage.removeItem('area-live-teacher'); return teacherHome(); }
   // 只抓「這一題」的圖（草稿、作答小圖），其他題只要對錯
   const cur = room.q_index, pk = a => `${T.code}:${room.seed}:${cur}:${a.seat}:${a.created_at}`, dk = p => `${T.code}:${room.seed}:${cur}:${p.seat}:${p.updated_at}`;
@@ -3104,6 +3114,8 @@ document.addEventListener('visibilitychange', liveKick); window.addEventListener
 /* ---------- 網址路由 ---------- */
 function route() {
   const h = location.hash;
+  const tm = h.match(/^#teacher=(\d{4}):([0-9a-f-]{36})$/i);
+  if (tm) { localStorage.setItem('area-live-teacher', JSON.stringify({ code: tm[1], key: tm[2] })); history.replaceState(null, '', '#teacher'); return getSB().then(() => teacherOpen(tm[1], tm[2])); }
   if (h.startsWith('#teacher')) return teacherHome();
   if (h.startsWith('#live')) {
     const code = (h.split('=')[1] || '').replace(/\D/g, '');
