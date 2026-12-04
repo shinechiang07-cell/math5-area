@@ -1913,7 +1913,7 @@ function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; le
 /* 版本檢查：題目是每台裝置用同一個亂數種子各自產生，所以老師和學生的程式版本一定要相同。
    APP_VER：每次發布都要改，並同步改 version.txt（網頁開啟、開房間、加入房間時會比對，有新版就自動重新載入）。
    QVER：題目內容或順序有改時要改（記在房間的 set_id 後面，例如 8-2@q1201c；版本不同的裝置不能加入）。 */
-const APP_VER = '20261204b', QVER = 'q1204a';
+const APP_VER = '20261204c', QVER = 'q1204a';
 const baseId = id => String(id).split('@')[0], verOf = id => String(id).split('@')[1] || '';
 /* 勇者幣規則：開房間時記在 set_id 最後一段（例如 8-2@q1201c@2-2＝每題 2 枚、全部完成 2 枚），學生的結算畫面和老師發放用同一組數字 */
 const rwSaved = () => { const g = (k, hi) => { const v = localStorage.getItem(k); return v == null || v === '' || isNaN(+v) ? 2 : clamp(Math.round(+v), 0, hi); }; return { per: g('area-rw-per', 10), bonus: g('area-rw-bonus', 20) }; };
@@ -2458,15 +2458,23 @@ async function studentRefresh() {
   const c = sb;
   let R;
   try {
+    const gq = S.room ? S.room.q_index : -9;   // 先用上一輪的題號猜；換題了再補抓一次
+    const aq = c.from('answers').select('seat,q_index,answer,correct,graded:payload->graded').eq('room_code', S.code);
     R = await Promise.all([
       c.from('rooms').select('*').eq('code', S.code).maybeSingle(),
-      S.guest ? { data: null } : c.from('players').select('seat,help').eq('room_code', S.code).eq('seat', S.seat).maybeSingle(),
-      c.from('answers').select('seat,q_index,answer,correct,graded:payload->graded').eq('room_code', S.code),
-      c.from('players').select('seat,nick').eq('room_code', S.code).order('seat'),
+      c.from('players').select('seat,nick,help').eq('room_code', S.code).order('seat'),
+      S.guest ? aq.eq('q_index', gq) : aq.or(`seat.eq.${+S.seat},q_index.eq.${gq}`),   // 只抓自己的答案和這一題的答案
     ]);
+    if (!R.some(x => x && x.error) && R[0].data && R[0].data.q_index !== gq) {
+      const R2 = await c.from('answers').select('seat,q_index,answer,correct,graded:payload->graded').eq('room_code', S.code).eq('q_index', R[0].data.q_index);
+      if (R2.error) return;
+      const seen = new Set((R[2].data || []).map(a => a.seat + ':' + a.q_index));
+      R[2] = { data: (R[2].data || []).concat((R2.data || []).filter(a => !seen.has(a.seat + ':' + a.q_index))) };
+    }
   } catch (e) { return; }
   if (R.some(x => x && x.error)) return;   // 連線失敗或逾時：不要當成「房間不見了」
-  const [{ data: room }, { data: me }, { data: ans }, { data: plAll }] = R;
+  const room = R[0].data, plAll = R[1].data, ans = R[2].data;
+  const me = S.guest ? null : (plAll || []).find(p => p.seat === S.seat) || null;
   const nPlayers = (plAll || []).length;
   if (liveMode !== 'student') return;
   if (!room) return studentJoin('', '房間不見了');
