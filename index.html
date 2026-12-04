@@ -470,6 +470,8 @@ button.hcard.taken{opacity:.55}
 .helpcount{background:var(--yellow)!important;animation:pulse 1.2s infinite}
 .rpin{width:min(1300px,96vw)}.rpbody{overflow:auto;min-height:0;padding:6px 4px}
 .rwset{font-size:20px;font-weight:800;margin:6px 0 12px}.rwset input{width:70px;font:inherit;font-size:20px;padding:4px;border:2.5px solid var(--navy);border-radius:10px;text-align:center}.rwset small{color:var(--dim);margin-left:8px}
+.pole{stroke:#8a5a2a;stroke-width:7;stroke-linecap:round}
+.diag.cross{border-color:var(--sea);background:#eef7fb}.diag.cross .dg b{color:var(--sea)}.diag .xtip{font-size:14px;color:var(--dim);font-weight:700;margin:0 0 4px 58px}
 /* 結果 */
 .result{text-align:center;padding:10px 0}
 .result .bigstar{font-size:64px;letter-spacing:6px}
@@ -775,6 +777,83 @@ function genFlag() {   // 例題4：用公式求面積（生活情境）
     q: `小峰助教做了一面<b>三角形小旗子</b>，底和高如圖。<br>這面旗子的面積是多少平方公分？`, fig: triFigure(b, h, a), a: b * h / 2, unit: '平方公分',
     exp: `底 × 高 ÷ 2 ＝ ${b} × ${h} ÷ 2 ＝ ${b * h / 2}（平方公分）` };
 }
+
+/* ===== 8-2 診斷評量（115-12-04 公開課觀課回饋：題數少、每題可診斷；選項是「答案＋理由」，答案對、理由錯也算錯） ===== */
+const optTag = (x, y, L) => `<circle cx="${P(x)}" cy="${P(y)}" r="17" class="tagc"/><text x="${P(x)}" y="${P(y) * 1 + 1}" class="tagt" text-anchor="middle" dominant-baseline="middle">${L}</text>`;
+function genD82Pair() {   // 迷思：任意兩個三角形都能拼成平行四邊形
+  const g = poly([[1, 5], [4, 5], [2, 2]], 'shape s-or') + poly([[8, 2], [5, 2], [7, 5]], 'shape s-teal') +
+    poly([[9, 5], [12, 5], [10, 2]], 'shape s-or') + poly([[13, 5], [16, 5], [14, 3]], 'shape s-teal') +
+    poly([[17, 5], [19, 5], [17, 3]], 'shape s-or') + poly([[20, 5], [23, 5], [20, 2]], 'shape s-teal') +
+    txt(4.5, 5.7, '甲', 'lbl big') + txt(12.5, 5.7, '乙', 'lbl big') + txt(20, 5.7, '丙', 'lbl big');
+  const ok = '甲，因為這兩個三角形全等（形狀和大小都一樣）', w1 = '乙，因為這兩個三角形的底一樣長', w2 = '丙，因為這兩個三角形的形狀一樣', w3 = '三組都可以，任意兩個三角形都能拼成平行四邊形';
+  return { concept: 'tri', tag: '診斷 1・拼一拼', opts: shuffle([ok, w1, w2, w3]), a: ok,
+    diagOpts: { [w1]: '以為底一樣長就能拼（沒有注意要全等）', [w2]: '以為形狀一樣就能拼（大小不同也拼不成）', [w3]: '以為任意兩個三角形都能拼成平行四邊形' },
+    q: '甲、乙、丙各有兩個三角形。哪一組的兩個三角形，<b>一定</b>能拼成一個平行四邊形？選出答案和理由都正確的。',
+    fig: fig(24, 6, g), exp: '要拼成平行四邊形，兩個三角形必須<b>全等</b>（一片轉 180° 後能完全疊合）。乙只有底一樣長、丙只有形狀一樣，大小不同都拼不成。' };
+}
+function genD82Keep() {   // 迷思：剪開、拼貼後面積會改變
+  const g = poly([[1, 4], [5, 4], [3, 1]], 'shape s-or') + poly([[5, 4], [7, 1], [3, 1]], 'shape s-teal') + seg([5, 4], [3, 1], 'cut') +
+    `<text x="${P(8.6)}" y="${P(2.7)}" font-size="30" text-anchor="middle">➜</text>` +
+    poly([[10, 4], [14, 4], [12, 1]], 'shape s-or') + poly([[14, 4], [10, 4], [12, 7]], 'shape s-teal') +
+    txt(4, 4.7, '甲', 'lbl big') + txt(15, 4.2, '乙', 'lbl big');
+  const ok = '一樣大，因為還是同樣的兩塊三角形，沒有多也沒有少', w1 = '乙比較大，因為乙看起來比較高', w2 = '乙比較小，因為剪開以後面積會變少', w3 = '一樣大，因為甲和乙的周長一樣';
+  return { concept: 'cut', tag: '診斷 2・剪一剪', opts: shuffle([ok, w1, w2, w3]), a: ok,
+    diagOpts: { [w1]: '看起來比較高（比較長）就以為面積比較大', [w2]: '以為剪開、拼貼後面積會改變', [w3]: '答案對但理由錯：用周長判斷面積（甲、乙的周長其實不一樣）' },
+    q: '把平行四邊形<b>甲</b>沿著虛線剪成兩個三角形，再拼成圖形<b>乙</b>。乙的面積和甲比起來，哪一個說法正確？',
+    fig: fig(16, 8, g), exp: '剪開再拼，兩塊三角形一塊都沒有少，格子數不變，所以<b>面積不變</b>。形狀變了，周長會變，但面積不會。' };
+}
+function genD82Height() {   // 迷思：高一定直直往下、把斜邊當高、拼合後的底高對應（允儀老師：高不一定在下方）
+  const A = [2, 3], B = [2, 8], T = [6, 5], C = [6, 0];
+  const g = poly([A, T, C], 'shape s-teal') + poly([A, B, T], 'shape s-or') + seg(A, B, 'base') +
+    seg(T, [2, 5], 'opt-line') + seg(T, [6, 8], 'opt-line') + seg(T, B, 'opt-line') +
+    optTag(3.6, 4.55, 'A') + optTag(6.55, 7, 'B') + optTag(3.5, 7.35, 'C') + txt(1.6, 5.5, '底', 'lbl lb', 'end');
+  const ok = 'A，因為它和藍色的底互相垂直', w1 = 'B，因為高一定是從頂點直直往下畫', w2 = 'C，因為它是從頂點連到底邊的線', w3 = 'A、B、C 都可以，只要從頂點連到底邊就是高';
+  return { concept: 'height', tag: '診斷 3・找高', opts: shuffle([ok, w1, w2, w3]), a: ok,
+    diagOpts: { [w1]: '以為高一定是直直往下（沒有和指定的底垂直）', [w2]: '把三角形的邊（斜邊）當成高', [w3]: '以為從頂點連到底邊的線都是高' },
+    q: '兩個全等的三角形拼成平行四邊形。以<span class="k">藍色的邊</span>當<span class="o">橘色三角形</span>的底，它的<span class="r">高</span>是哪一條？',
+    fig: fig(8, 9, g, 1, false), exp: '高要和<b>指定的底</b>垂直。這次的底是直的，所以高是<b>橫的</b>那條 A。B 是直直往下，沒有和底垂直；C 是三角形的邊（斜邊）。' };
+}
+function genD82Flag() {   // 迷思：斜邊當高、忘了 ÷ 2（底不在下面）
+  const A = [1.5, 1], B = [1.5, 6], T = [4.5, 3], F = [1.5, 3];
+  const g = seg([1.5, .4], [1.5, 6.8], 'pole') + poly([A, B, T], 'shape s-or') + seg(A, B, 'base') + heightMark(T, F, A, B, '') +
+    txt(3, 2.6, '6 公分', 'lbl lh') + txt(1.1, 4.6, '10 公分', 'lbl lb', 'end') + txt(3.35, 4.95, '9 公分', 'lbl ls', 'start');
+  return { concept: 'tri', tag: '診斷 4・算面積', a: 30, unit: '平方公分',
+    diag: [{ v: 45, why: '把斜邊（9 公分）當成高' }, { v: 60, why: '忘了 ÷ 2（算成平行四邊形的面積）' }, { v: 90, why: '把斜邊當成高，又忘了 ÷ 2' }, { v: 27, why: '把斜邊（9 公分）當成底' }, { v: 54, why: '把斜邊當成底，又忘了 ÷ 2' }, { v: 16, why: '把底和高相加' }],
+    q: '小峰助教把一面<b>三角形小旗子</b>掛在旗桿上，<span class="k">藍色的邊</span>貼著旗桿。這面旗子的面積是多少平方公分？',
+    fig: fig(7, 7, g, 1, false), exp: '貼著旗桿的邊當<b>底</b>：10 公分；和它<b>垂直</b>的 6 公分是<b>高</b>（9 公分是斜邊）。10 × 6 ÷ 2 ＝ 30（平方公分）' };
+}
+function genD82Why() {   // 迷思：只記得公式，不理解為什麼 ÷ 2（和第 4 題交叉分析）
+  const ok = '兩個一模一樣的三角形可以拼成一個平行四邊形，一個三角形是它的一半', w1 = '因為三角形只有三個角，比四邊形少，所以要 ÷ 2', w2 = '因為三角形的高只有平行四邊形的一半', w3 = '公式就是這樣規定的，背起來就好';
+  const g = poly([[1, 5], [7, 5], [3, 1]], 'shape s-or') + poly([[7, 5], [9, 1], [3, 1]], 'shape s-ghost') + txt(4, 5.6, '底', 'lbl lb') + heightMark([3, 1], [3, 5], [1, 5], [7, 5], '高');
+  return { concept: 'tri', tag: '診斷 5・說理由', opts: shuffle([ok, w1, w2, w3]), a: ok,
+    diagOpts: { [w1]: '用角或邊的數量解釋 ÷ 2（不理解「一半」的關係）', [w2]: '以為是高變成一半（三角形和平行四邊形的底、高其實一樣）', [w3]: '只記得公式，說不出原因' },
+    q: '三角形的面積公式是「底 × 高 ÷ 2」。為什麼要 <b>÷ 2</b>？選出最合理的說法。', fig: fig(10, 6, g),
+    exp: '兩個全等的三角形拼成平行四邊形，三角形和平行四邊形的<b>底、高都一樣</b>；底 × 高是平行四邊形的面積，三角形只有它的<b>一半</b>，所以 ÷ 2。',
+    cross: crossD82 };
+}
+/* 第 4 題（算面積）× 第 5 題（說理由）交叉分析：分辨「單純忘記」還是「還不理解一半」 */
+function crossD82(answers, qs) {
+  const i4 = qs.findIndex(q => q.tag === '診斷 4・算面積'), i5 = qs.findIndex(q => q.tag === '診斷 5・說理由');
+  if (i4 < 0 || i5 < 0) return '';
+  const by = (i, s) => answers.find(a => a.q_index === i && a.seat === s);
+  const seats = [...new Set(answers.filter(a => a.q_index === i5).map(a => a.seat))].sort((a, b) => a - b);
+  const forgot = a => a && ['60', '90', '54'].includes(String(a.answer).trim());
+  const G = { forget: [], noUnd: [], rote: [], good: [], other: [] };
+  seats.forEach(s => {
+    const a4 = by(i4, s), a5 = by(i5, s); if (!a4 || !a5) return;
+    if (forgot(a4)) (a5.correct ? G.forget : G.noUnd).push(s);
+    else if (a4.correct) (a5.correct ? G.good : G.rote).push(s);
+    else G.other.push(s);
+  });
+  const row = (t, list, tip) => list.length ? `<div class="dg"><b>${list.length} 人</b>${t}<small>（${list.join('、')} 號）</small><div class="xtip">${tip}</div></div>` : '';
+  const body = row('計算忘了 ÷ 2，但說得出原因 → <b>單純忘記</b>', G.forget, '提醒算完回頭檢查「是不是一半」即可。') +
+    row('計算忘了 ÷ 2，也說不出原因 → <b>還不理解「一半」</b>', G.noUnd, '下一節先用附件再拼一次，對照平行四邊形的面積。') +
+    row('會算，但說不出原因 → <b>只記得公式</b>', G.rote, '請他用兩個三角形拼給同學看，說明 ÷ 2 的理由。') +
+    row('計算有其他錯誤（例如把斜邊當高）', G.other, '看第 4 題的錯誤診斷。') +
+    row('會算，也說得出原因 → 理解了', G.good, '');
+  return body ? `<div class="diag cross"><div class="note">🔎 交叉分析（第 4 題計算 × 第 5 題理由）</div>${body}</div>` : '';
+}
+
 function genFindH82() {   // 例題5：已知面積和底，求高
   const [b, h, a] = pick([[7, 4, 3], [9, 6, 4], [8, 7, 3], [5, 4, 2]]);
   return { concept: 'findH-tri', tag: '求高', diag: [{ v: h / 2, why: '忘了先 × 2（直接用面積 ÷ 底）' }, { v: h / 4, why: '用面積 ÷ 2 ÷ 底' }, { v: b * h, why: '只算出平行四邊形的面積，還沒 ÷ 底' }],
@@ -1834,7 +1913,7 @@ function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; le
 /* 版本檢查：題目是每台裝置用同一個亂數種子各自產生，所以老師和學生的程式版本一定要相同。
    APP_VER：每次發布都要改，並同步改 version.txt（網頁開啟、開房間、加入房間時會比對，有新版就自動重新載入）。
    QVER：題目內容或順序有改時要改（記在房間的 set_id 後面，例如 8-2@q1201c；版本不同的裝置不能加入）。 */
-const APP_VER = '20261201e', QVER = 'q1201c';
+const APP_VER = '20261204a', QVER = 'q1204a';
 const baseId = id => String(id).split('@')[0], verOf = id => String(id).split('@')[1] || '';
 /* 勇者幣規則：開房間時記在 set_id 最後一段（例如 8-2@q1201c@2-2＝每題 2 枚、全部完成 2 枚），學生的結算畫面和老師發放用同一組數字 */
 const rwSaved = () => { const g = (k, hi) => { const v = localStorage.getItem(k); return v == null || v === '' || isNaN(+v) ? 2 : clamp(Math.round(+v), 0, hi); }; return { per: g('area-rw-per', 10), bonus: g('area-rw-bonus', 20) }; };
@@ -1911,6 +1990,9 @@ const LIVE_SETS = {
       tag: '釘板・引導題', live: 1,
       hints: ['兩個這樣的三角形拼成<b>平行四邊形</b>，面積是多少？', '平行四邊形的底也是 4 公分，那麼<b>高</b>要是幾公分？', '看著下面的「高」，上下移動紅色頂點。'] },
     { ...geoQ('換你自己圍！用釘板圍出一個面積 <span class="o">6 平方公分</span>的<b>三角形</b>。<br><small>三個頂點都可以移動，圍法不只一種。</small>', [[1, 5], [3, 5], [2, 4]], [], chkTri(6), '底 × 高 ÷ 2 ＝ 6，所以底 × 高要等於 12。', 'tri'), tag: '釘板・挑戰題' },
+  ] },
+  '8-2d': { name: '8-2 診斷評量（5 題）', pages: '依 12/4 觀課回饋', make: () => [
+    LC(genD82Pair()), LC(genD82Keep()), LC(genD82Height()), LN(genD82Flag()), LC(genD82Why()),
   ] },
   '8-3': { name: '8-3 梯形的面積', make: () => [
     LC({ concept: 'trap', diagOpts: { '下底': '只看下底', '上底': '只看上底', '上底 × 下底': '把相加做成相乘' }, tag: '想想看', q: '兩個全等的梯形拼成平行四邊形，平行四邊形的<span class="k">底</span>是梯形的什麼？', opts: shuffle(['上底 ＋ 下底', '下底', '上底', '上底 × 下底']), a: '上底 ＋ 下底', exp: '平行四邊形的底是梯形的上底和下底接起來的。' }),
@@ -2726,7 +2808,7 @@ function teacherRender() {
     }
     $('#dist').innerHTML = (q.type === 'num' || q.type === 'choice') && (T.showAns || rv) ? distHTML(q, curAns, rv || T.showOk)
       : q.type === 'step' && T.showAns && curAns.some(a => a.graded) ? distHTML({ type: 'num', a: null }, curAns.filter(a => a.graded), false) : '';
-    if (rv || T.showOk) $('#dist').insertAdjacentHTML('beforeend', diagHTML(q, curAns, T.showAns));
+    if (rv || T.showOk) $('#dist').insertAdjacentHTML('beforeend', diagHTML(q, curAns, T.showAns) + (q.cross ? q.cross(T.answers, T.qs) : ''));
     const ck = conceptOf(q, room.set_id), ex = q.exp || (q.fn && q.fn.meta && q.fn.meta.exp) || '';
     $('#tconcept').innerHTML = rv || T.showConcept ? conceptCard(ck, rv || q.type === 'step' ? ex : '') : '';
     if (rv) { L.below.innerHTML = T.players.length ? revealTiles(q, cur) : tilesHTML(q, cur); fitReveal(q); } else L.below.innerHTML = tilesHTML(q, cur);
