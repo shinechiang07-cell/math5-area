@@ -354,12 +354,9 @@ table.sum td.c2{background:#e5edfc;color:var(--blue)}
   --navy:#0f2a40; --navy2:#173f5f; --sea:#2a7fa8; --brass:#d9a441; --rope:#b88a4a;
   --serif:'Noto Serif TC','Noto Sans TC',serif;
 }
-body{background-color:var(--kraft);
-  background-image:
-    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.55),transparent 60%),
-    linear-gradient(rgba(19,49,74,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(19,49,74,.05) 1px,transparent 1px);
-  background-size:auto,48px 48px,48px 48px}
+body{background-color:#f3d9b0;background-image:none}
+/* 底圖：勇者 RPG「夕陽港灣」大廳（模糊＋暖米色遮罩），和畫畫猜的糖果海灘、學院主頁的夜晚港灣區分 */
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,244,222,.50),rgba(250,236,210,.80) 45%,rgba(250,236,210,.86)),url(img/bg_sunset.webp) center/cover no-repeat}
 /* 頂欄：深海藍＋繩索 */
 .top{background:linear-gradient(180deg,var(--navy2),var(--navy));border-bottom:0;color:#f6e7c1;box-shadow:0 6px 0 -1px var(--rope),0 9px 0 -2px #8a6532}
 .top .brand{color:#f6e7c1;font-family:var(--serif);letter-spacing:2px}
@@ -1915,7 +1912,7 @@ function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; le
 /* 版本檢查：題目是每台裝置用同一個亂數種子各自產生，所以老師和學生的程式版本一定要相同。
    APP_VER：每次發布都要改，並同步改 version.txt（網頁開啟、開房間、加入房間時會比對，有新版就自動重新載入）。
    QVER：題目內容或順序有改時要改（記在房間的 set_id 後面，例如 8-2@q1201c；版本不同的裝置不能加入）。 */
-const APP_VER = '20261216-2120', QVER = 'q1204a';
+const APP_VER = '20261216-2215', QVER = 'q1204a';
 const baseId = id => String(id).split('@')[0], verOf = id => String(id).split('@')[1] || '';
 /* 勇者幣規則：開房間時記在 set_id 最後一段（例如 8-2@q1201c@2-2＝每題 2 枚、全部完成 2 枚），學生的結算畫面和老師發放用同一組數字 */
 const rwSaved = () => { const g = (k, hi) => { const v = localStorage.getItem(k); return v == null || v === '' || isNaN(+v) ? 2 : clamp(Math.round(+v), 0, hi); }; return { per: g('area-rw-per', 10), bonus: g('area-rw-bonus', 20) }; };

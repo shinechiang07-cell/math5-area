@@ -8,3 +8,5 @@
 !pets/*.png
 !version.txt
 !pets/*.webp
+!img/
+!img/*.webp
