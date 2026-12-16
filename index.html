@@ -488,6 +488,7 @@ button.hcard.taken{opacity:.55}
 <body>
 
 <div class="top">
+  <a class="chip" id="academyBtn" href="https://shinechiang07-cell.github.io/hero-pad/" title="回到勇者航海學院首頁" style="text-decoration:none">← 勇者航海學院</a>
   <button class="chip hidden" id="backBtn">← 地圖</button>
   <div class="brand">⚓ 面積工坊 <small id="subTitle">五上・第八單元</small></div>
   <div class="sp"></div>
@@ -1845,6 +1846,7 @@ function renderHome() {
 function show(id) {
   ['home', 'station', 'live'].forEach(x => $('#' + x).classList.toggle('hidden', x !== id));
   $('#backBtn').classList.toggle('hidden', id === 'home');
+  $('#academyBtn').classList.toggle('hidden', id !== 'home');
   window.scrollTo(0, 0);
 }
 function startStation(i) {
